@@ -91,6 +91,10 @@ def matrix_to_euler(R, degrees=True):
 # None = mở khóa (phải đồng thời đặt J2_HARD_LOCK 0 trong firmware).
 J2_LOCK_DEG = 0.0
 
+# 25/11/2026: tư thế nút HOME (độ). q = 0 vẫn là tư thế "Lưu Gốc" (khớp twin ↔ robot), nhưng HOME nâng cẳng tay lên 10°
+# (người dùng: home cúi hơi quá). J3 −10 (− = cẳng tay ngẩng lên), J5 −10 bù để đầu hút vẫn chúc xuống như cũ.
+HOME_JOINTS_DEG = [0.0, 0.0, -10.0, 0.0, -10.0, 0.0]
+
 
 class kinematic:
     def __init__(self, dh_params_custom=None):
